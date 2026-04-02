@@ -6,77 +6,87 @@ module.exports = {
     "./public/index.html"
   ],
   theme: {
-  	extend: {
-  		borderRadius: {
-  			lg: 'var(--radius)',
-  			md: 'calc(var(--radius) - 2px)',
-  			sm: 'calc(var(--radius) - 4px)'
-  		},
-  		colors: {
-  			background: 'hsl(var(--background))',
-  			foreground: 'hsl(var(--foreground))',
-  			card: {
-  				DEFAULT: 'hsl(var(--card))',
-  				foreground: 'hsl(var(--card-foreground))'
-  			},
-  			popover: {
-  				DEFAULT: 'hsl(var(--popover))',
-  				foreground: 'hsl(var(--popover-foreground))'
-  			},
-  			primary: {
-  				DEFAULT: 'hsl(var(--primary))',
-  				foreground: 'hsl(var(--primary-foreground))'
-  			},
-  			secondary: {
-  				DEFAULT: 'hsl(var(--secondary))',
-  				foreground: 'hsl(var(--secondary-foreground))'
-  			},
-  			muted: {
-  				DEFAULT: 'hsl(var(--muted))',
-  				foreground: 'hsl(var(--muted-foreground))'
-  			},
-  			accent: {
-  				DEFAULT: 'hsl(var(--accent))',
-  				foreground: 'hsl(var(--accent-foreground))'
-  			},
-  			destructive: {
-  				DEFAULT: 'hsl(var(--destructive))',
-  				foreground: 'hsl(var(--destructive-foreground))'
-  			},
-  			border: 'hsl(var(--border))',
-  			input: 'hsl(var(--input))',
-  			ring: 'hsl(var(--ring))',
-  			chart: {
-  				'1': 'hsl(var(--chart-1))',
-  				'2': 'hsl(var(--chart-2))',
-  				'3': 'hsl(var(--chart-3))',
-  				'4': 'hsl(var(--chart-4))',
-  				'5': 'hsl(var(--chart-5))'
-  			}
-  		},
-  		keyframes: {
-  			'accordion-down': {
-  				from: {
-  					height: '0'
-  				},
-  				to: {
-  					height: 'var(--radix-accordion-content-height)'
-  				}
-  			},
-  			'accordion-up': {
-  				from: {
-  					height: 'var(--radix-accordion-content-height)'
-  				},
-  				to: {
-  					height: '0'
-  				}
-  			}
-  		},
-  		animation: {
-  			'accordion-down': 'accordion-down 0.2s ease-out',
-  			'accordion-up': 'accordion-up 0.2s ease-out'
-  		}
-  	}
+        extend: {
+                borderRadius: {
+                        lg: '16px',
+                        md: '12px',
+                        sm: '8px'
+                },
+                colors: {
+                        background: '#FDFBF7',
+                        foreground: '#1C2321',
+                        surface: '#F4F1ED',
+                        'text-primary': '#1C2321',
+                        'text-secondary': '#6A716E',
+                        'inverse': '#FDFBF7',
+                        primary: {
+                                DEFAULT: '#E07A5F',
+                                hover: '#D16A4F',
+                                foreground: '#FDFBF7'
+                        },
+                        secondary: {
+                                DEFAULT: '#81B29A',
+                                foreground: '#1C2321'
+                        },
+                        border: '#E5E1D8',
+                        'primary-hover': '#D16A4F',
+                        card: {
+                                DEFAULT: '#F4F1ED',
+                                foreground: '#1C2321'
+                        },
+                        popover: {
+                                DEFAULT: '#FDFBF7',
+                                foreground: '#1C2321'
+                        },
+                        muted: {
+                                DEFAULT: '#F4F1ED',
+                                foreground: '#6A716E'
+                        },
+                        accent: {
+                                DEFAULT: '#81B29A',
+                                foreground: '#1C2321'
+                        },
+                        destructive: {
+                                DEFAULT: '#E07A5F',
+                                foreground: '#FDFBF7'
+                        },
+                        input: '#E5E1D8',
+                        ring: '#E07A5F',
+                        chart: {
+                                '1': '#E07A5F',
+                                '2': '#81B29A',
+                                '3': '#6A716E',
+                                '4': '#F4F1ED',
+                                '5': '#E5E1D8'
+                        }
+                },
+                fontFamily: {
+                        headings: ['Cormorant Garamond', 'serif'],
+                        body: ['Figtree', 'sans-serif'],
+                },
+                keyframes: {
+                        'accordion-down': {
+                                from: {
+                                        height: '0'
+                                },
+                                to: {
+                                        height: 'var(--radix-accordion-content-height)'
+                                }
+                        },
+                        'accordion-up': {
+                                from: {
+                                        height: 'var(--radix-accordion-content-height)'
+                                },
+                                to: {
+                                        height: '0'
+                                }
+                        }
+                },
+                animation: {
+                        'accordion-down': 'accordion-down 0.2s ease-out',
+                        'accordion-up': 'accordion-up 0.2s ease-out'
+                }
+        }
   },
   plugins: [require("tailwindcss-animate")],
 };
