@@ -1,0 +1,101 @@
+{
+  "theme": "light",
+  "archetype": "1_organic_earthy",
+  "design_philosophy": "A window to the world. Emphasizing high-saturation travel media against warm, grounded, and earthy neutral backgrounds. The design prioritizes organic flow over rigid structure, employing elegant typography and cinematic grid layouts to evoke a sense of wanderlust.",
+  "typography": {
+    "headings_font": "Cormorant Garamond",
+    "body_font": "Figtree",
+    "rules": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter font-light",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-medium",
+      "h3": "text-xl sm:text-2xl font-medium",
+      "h4": "text-lg sm:text-xl font-medium",
+      "body": "text-base leading-relaxed tracking-normal",
+      "labels": "text-xs uppercase tracking-[0.2em] font-bold"
+    }
+  },
+  "colors": {
+    "background": {
+      "base": "#FDFBF7",
+      "surface": "#F4F1ED",
+      "glass": "rgba(255, 255, 255, 0.7)"
+    },
+    "text": {
+      "primary": "#1C2321",
+      "secondary": "#6A716E",
+      "inverse": "#FDFBF7"
+    },
+    "accents": {
+      "primary": "#E07A5F",
+      "primary_hover": "#D16A4F",
+      "secondary": "#81B29A",
+      "border": "#E5E1D8"
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "Generous spacing. Allow the high-fidelity travel imagery to breathe within organic, fluid grids.",
+    "container_padding": "p-8 md:p-12 lg:p-24",
+    "grid_system": {
+      "media_gallery": "Mode A: The Tetris Grid. grid-cols-1 md:grid-cols-8 lg:grid-cols-12 with wide gap-8 to gap-12. Mix spans: Hero (col-span-8 row-span-2), Square (col-span-4 row-span-1), Tall (col-span-4 row-span-2).",
+      "filters": "Horizontal flex with gap-4, overflow-x-auto, hide-scrollbar."
+    }
+  },
+  "surface_strategies": {
+    "header": "Crystal Glassmorphism: backdrop-blur-xl bg-white/70 border-b border-white/40. z-50 sticky.",
+    "search_bar": "Crystal Glassmorphism floating over the hero image. Heavy blur, high saturation, sharp 1px inner border.",
+    "media_cards": "Flat solid background with no borders if full image, or 1px border-border for text cards. Hover: subtle scale and lift. No generic gray shadows.",
+    "buttons": "Primary: Solid Terracotta with Bone White text. Hover: slightly lighter hue. Secondary: Outline with tinted earthy gray border."
+  },
+  "motion_and_interactions": {
+    "hover_states": "Images must have smooth, slow scale on hover (transition-transform duration-700 ease-out hover:scale-105).",
+    "page_scroll": "Use Lenis for smooth scrolling.",
+    "staggered_entrance": "Gallery items should fade and slide up sequentially on load."
+  },
+  "component_instructions": {
+    "search_bar": "Use a massive, highly customized Shadcn Input within a glassmorphism container. Must include a primary CTA and a location icon.",
+    "media_grid": "Raw HTML/Tailwind CSS with Framer Motion for asymmetrical layouts. Do not use standard Shadcn Cards for the main media.",
+    "video_player_modal": "Shadcn Dialog, but with a transparent background and heavy backdrop blur. Maximize screen real estate for the video.",
+    "filter_tabs": "Use Shadcn Tabs, customized to resemble elegant pills with active states in Terracotta.",
+    "testing": "All interactive elements MUST have data-testid attributes (e.g., data-testid='location-search-input')."
+  },
+  "assets_and_media": {
+    "icons_library": "lucide-react",
+    "image_urls": {
+      "hero_background": {
+        "url": "https://images.pexels.com/photos/17023231/pexels-photo-17023231.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Stunning aerial view of Oludeniz beach with turquoise waters and towering cliffs. Perfect for the main landing area.",
+        "category": "hero"
+      },
+      "gallery_1": {
+        "url": "https://images.pexels.com/photos/6282804/pexels-photo-6282804.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Breathtaking view of Oia's blue-domed churches in Santorini.",
+        "category": "gallery"
+      },
+      "gallery_2": {
+        "url": "https://images.unsplash.com/photo-1760837986083-57ee8eec0d1c?crop=entropy&cs=srgb&fm=jpg",
+        "description": "Snow-capped mountain overlooking a bay and bridge.",
+        "category": "gallery"
+      },
+      "gallery_3": {
+        "url": "https://images.unsplash.com/photo-1762871450485-d0e82a92fae4?crop=entropy&cs=srgb&fm=jpg",
+        "description": "Rainbow forms in mist over cascading waterfall and rocks.",
+        "category": "gallery"
+      },
+      "gallery_4": {
+        "url": "https://images.unsplash.com/photo-1554366347-897a5113f6ab?crop=entropy&cs=srgb&fm=jpg",
+        "description": "People standing and lying on beach during daytime.",
+        "category": "gallery"
+      }
+    }
+  },
+  "instructions_to_main_agent": [
+    "Strictly adhere to the Light Theme + Organic/Earthy Archetype.",
+    "Implement the 'Tetris' grid layout for the media gallery section using plain Tailwind/HTML (no Shadcn for the main grid structure).",
+    "Use 'Cormorant Garamond' for all major headings and 'Figtree' for UI text.",
+    "Incorporate Lenis for smooth scrolling.",
+    "Add 'data-testid' to every button, input, and interactive card.",
+    "Hero section overlay must not exceed bg-black/40 or bg-white/30 to preserve image fidelity.",
+    "Do NOT use 'Inter' for headings. Never use teal or purple.",
+    "Replace generic button hover states with specific explicit text + bg colors."
+  ]
+}
