@@ -75,6 +75,9 @@ class MediaItem(BaseModel):
     published_at: str
     view_count: Optional[int] = None
     like_count: Optional[int] = None
+    price: Optional[str] = None
+    rating: Optional[float] = None
+    reviews_count: Optional[int] = None
 
 class SearchResult(BaseModel):
     location: str
@@ -222,16 +225,27 @@ def get_hotels_serpapi(location: str, max_results: int = 10, api_key: Optional[s
             elif 'thumbnail' in hotel:
                 thumbnail = hotel['thumbnail']
             
+            # Extract price
+            price_info = hotel.get('rate_per_night', {})
+            price = f"${price_info.get('extracted_lowest', 'N/A')}/night" if price_info.get('extracted_lowest') else "Price on request"
+            
+            # Get rating and reviews
+            rating = hotel.get('overall_rating', 0)
+            reviews = hotel.get('reviews', 0)
+            
             hotels.append(MediaItem(
                 id=str(hotel.get('property_token', hotel.get('name', ''))),
                 platform="hotels",
                 title=hotel.get('name', 'Hotel'),
-                description=hotel.get('description', f"{hotel.get('type', 'Hotel')} - {hotel.get('rate_per_night', {}).get('extracted_lowest', 'N/A')} per night"),
+                description=hotel.get('description', f"{hotel.get('type', 'Hotel')} • {price}"),
                 thumbnail_url=thumbnail or "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800",
                 media_url=hotel.get('link', ''),
-                author=f"{hotel.get('overall_rating', 'N/A')} ⭐ • {hotel.get('reviews', 0)} reviews",
+                author=f"{hotel.get('type', 'Hotel')} • {rating} ⭐",
                 published_at=datetime.now(timezone.utc).isoformat(),
-                view_count=hotel.get('reviews', 0)
+                view_count=reviews,
+                price=price,
+                rating=float(rating) if rating else None,
+                reviews_count=reviews
             ))
         
         return hotels

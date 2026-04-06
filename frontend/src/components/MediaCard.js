@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
-import { Youtube, Twitter, Hotel, Play, ExternalLink } from "lucide-react";
+import { Youtube, Twitter, Hotel, Play, ExternalLink, Star, DollarSign } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 const MediaCard = ({ item, index, onClick }) => {
   const getSpanClass = () => {
@@ -16,6 +17,12 @@ const MediaCard = ({ item, index, onClick }) => {
   };
 
   const PlatformIcon = item.platform === "youtube" ? Youtube : item.platform === "hotels" ? Hotel : Twitter;
+  const isHotel = item.platform === "hotels";
+
+  const handleBookNow = (e) => {
+    e.stopPropagation();
+    window.open(item.media_url, '_blank');
+  };
 
   return (
     <motion.div
@@ -62,15 +69,49 @@ const MediaCard = ({ item, index, onClick }) => {
             <h3 className="font-body font-medium text-white text-lg mb-2 line-clamp-2">
               {item.title}
             </h3>
-            <div className="flex items-center gap-3 text-white/80 text-sm">
-              <span>{item.author}</span>
-              {item.view_count && (
-                <span>• {item.view_count.toLocaleString()} views</span>
-              )}
-              {item.like_count && (
-                <span>• {item.like_count.toLocaleString()} likes</span>
+            <div className="flex items-center gap-3 text-white/80 text-sm mb-3">
+              {isHotel ? (
+                <>
+                  {item.rating && (
+                    <span className="flex items-center gap-1">
+                      <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                      {item.rating}
+                    </span>
+                  )}
+                  {item.reviews_count && (
+                    <span>• {item.reviews_count} reviews</span>
+                  )}
+                </>
+              ) : (
+                <>
+                  <span>{item.author}</span>
+                  {item.view_count && (
+                    <span>• {item.view_count.toLocaleString()} views</span>
+                  )}
+                  {item.like_count && (
+                    <span>• {item.like_count.toLocaleString()} likes</span>
+                  )}
+                </>
               )}
             </div>
+            
+            {/* Hotel Price & Booking */}
+            {isHotel && item.price && (
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2 text-white font-medium">
+                  <DollarSign className="w-4 h-4" />
+                  <span className="text-lg">{item.price}</span>
+                </div>
+                <Button
+                  onClick={handleBookNow}
+                  size="sm"
+                  className="bg-primary hover:bg-primary-hover text-white"
+                  data-testid={`book-hotel-${index}`}
+                >
+                  Book Now
+                </Button>
+              </div>
+            )}
           </div>
 
           {/* External Link Icon */}

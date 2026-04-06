@@ -1,5 +1,5 @@
 import { Dialog, DialogContent } from "@/components/ui/dialog";
-import { X, ExternalLink } from "lucide-react";
+import { X, ExternalLink, Star, DollarSign, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const VideoModal = ({ video, onClose }) => {
@@ -12,6 +12,8 @@ const VideoModal = ({ video, onClose }) => {
     }
     return video.media_url;
   };
+
+  const isHotel = video.platform === "hotels";
 
   return (
     <Dialog open={!!video} onOpenChange={onClose}>
@@ -56,17 +58,61 @@ const VideoModal = ({ video, onClose }) => {
             <h2 className="font-headings text-2xl font-medium text-white mb-2">
               {video.title}
             </h2>
-            <p className="text-white/70 font-body mb-4">{video.author}</p>
-            <a
-              href={video.media_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-primary hover:text-primary-hover transition-colors"
-              data-testid="open-original-link"
-            >
-              <ExternalLink className="w-4 h-4" />
-              <span className="font-body text-sm">Open on {video.platform === "youtube" ? "YouTube" : video.platform === "hotels" ? "Hotel Site" : "Twitter"}</span>
-            </a>
+            
+            {isHotel ? (
+              <div className="space-y-4">
+                <div className="flex items-center gap-4 text-white/70 font-body">
+                  {video.rating && (
+                    <div className="flex items-center gap-1">
+                      <Star className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                      <span className="font-medium">{video.rating}</span>
+                      <span className="text-sm">({video.reviews_count} reviews)</span>
+                    </div>
+                  )}
+                  {video.price && (
+                    <div className="flex items-center gap-1 text-primary">
+                      <DollarSign className="w-5 h-5" />
+                      <span className="font-medium text-lg">{video.price}</span>
+                    </div>
+                  )}
+                </div>
+                
+                <p className="text-white/80 text-sm">{video.description}</p>
+                
+                <div className="flex gap-3">
+                  <Button
+                    onClick={() => window.open(video.media_url, '_blank')}
+                    className="bg-primary hover:bg-primary-hover text-white flex-1"
+                    data-testid="book-now-modal"
+                  >
+                    Book Now
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={() => window.open(video.media_url, '_blank')}
+                    className="border-white/20 text-white hover:bg-white/10"
+                    data-testid="view-details-modal"
+                  >
+                    <ExternalLink className="w-4 h-4 mr-2" />
+                    View Details
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <>
+                <p className="text-white/70 font-body mb-4">{video.author}</p>
+                <a
+                  href={video.media_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-primary hover:text-primary-hover transition-colors"
+                  data-testid="open-original-link"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  <span className="font-body text-sm">Open on {video.platform === "youtube" ? "YouTube" : video.platform === "hotels" ? "Hotel Site" : "Twitter"}</span>
+                </a>
+              </>
+            )}
           </div>
         </div>
       </DialogContent>
