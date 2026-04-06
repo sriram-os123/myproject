@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Search, MapPin, Youtube, Twitter, Instagram, Play } from "lucide-react";
+import { Search, MapPin, Youtube, Hotel, Play } from "lucide-react";
 import { motion } from "framer-motion";
 import AuthModal from "@/components/AuthModal";
 import { Button } from "@/components/ui/button";
@@ -93,8 +93,8 @@ const LandingPage = ({ user, setUser }) => {
             <span className="font-medium">Social Stories</span>
           </h1>
           <p className="font-body text-lg sm:text-xl text-white/90 mb-12 max-w-2xl mx-auto">
-            Aggregate real-time travel content from YouTube, Twitter, Instagram, and TikTok.
-            Explore destinations through the lens of global creators.
+            Discover travel videos and find the best hotels for your next adventure.
+            Explore destinations through creator content and book your stay.
           </p>
 
           {/* Glassmorphism Search Bar */}
@@ -139,15 +139,11 @@ const LandingPage = ({ user, setUser }) => {
           >
             <div className="flex items-center gap-2 text-white/80">
               <Youtube className="w-6 h-6" />
-              <span className="text-sm font-body">YouTube</span>
+              <span className="text-sm font-body">Travel Videos</span>
             </div>
             <div className="flex items-center gap-2 text-white/80">
-              <Twitter className="w-6 h-6" />
-              <span className="text-sm font-body">Twitter</span>
-            </div>
-            <div className="flex items-center gap-2 text-white/80">
-              <Instagram className="w-6 h-6" />
-              <span className="text-sm font-body">Instagram</span>
+              <Hotel className="w-6 h-6" />
+              <span className="text-sm font-body">Hotel Search</span>
             </div>
           </motion.div>
         </motion.div>

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Youtube, Twitter, Play, ExternalLink } from "lucide-react";
+import { Youtube, Twitter, Hotel, Play, ExternalLink } from "lucide-react";
 import { Card } from "@/components/ui/card";
 
 const MediaCard = ({ item, index, onClick }) => {
@@ -15,7 +15,7 @@ const MediaCard = ({ item, index, onClick }) => {
     return patterns[index % patterns.length];
   };
 
-  const PlatformIcon = item.platform === "youtube" ? Youtube : Twitter;
+  const PlatformIcon = item.platform === "youtube" ? Youtube : item.platform === "hotels" ? Hotel : Twitter;
 
   return (
     <motion.div

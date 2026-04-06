@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import axios from "axios";
-import { Search, MapPin, Youtube, Twitter, Filter, ChevronLeft } from "lucide-react";
+import { Search, MapPin, Youtube, Hotel, Filter, ChevronLeft } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -44,7 +44,7 @@ const SearchPage = ({ user, setUser }) => {
         `${API}/search`,
         {
           location: location.trim(),
-          platforms: ["youtube", "twitter"],
+          platforms: ["youtube", "hotels"],
           max_results: 20,
         },
         {
@@ -191,9 +191,9 @@ const SearchPage = ({ user, setUser }) => {
                     <Youtube className="w-4 h-4 mr-2" />
                     YouTube
                   </TabsTrigger>
-                  <TabsTrigger value="twitter" data-testid="filter-twitter">
-                    <Twitter className="w-4 h-4 mr-2" />
-                    Twitter
+                  <TabsTrigger value="hotels" data-testid="filter-hotels">
+                    <Hotel className="w-4 h-4 mr-2" />
+                    Hotels
                   </TabsTrigger>
                 </TabsList>
               </Tabs>

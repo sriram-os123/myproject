@@ -14,7 +14,7 @@ from jose import JWTError, jwt
 from passlib.context import CryptContext
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
-import tweepy
+from serpapi import GoogleSearch
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -59,7 +59,7 @@ class Token(BaseModel):
 
 class SearchQuery(BaseModel):
     location: str
-    platforms: List[str] = ["youtube", "twitter"]
+    platforms: List[str] = ["youtube", "hotels"]
     max_results: int = 20
 
 class MediaItem(BaseModel):
@@ -170,59 +170,51 @@ def get_youtube_videos(location: str, max_results: int = 10, api_key: Optional[s
         logging.error(f"YouTube service error: {e}")
         return []
 
-def get_twitter_posts(location: str, max_results: int = 10, bearer_token: Optional[str] = None):
-    """Search Twitter posts by location"""
-    if not bearer_token:
+def get_hotels_serpapi(location: str, max_results: int = 10, api_key: Optional[str] = None):
+    """Search hotels using SerpAPI Google Hotels"""
+    if not api_key:
         return []
     
     try:
-        client = tweepy.Client(bearer_token=bearer_token)
+        params = {
+            "engine": "google_hotels",
+            "q": f"hotels in {location}",
+            "check_in_date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+            "check_out_date": (datetime.now(timezone.utc) + timedelta(days=2)).strftime("%Y-%m-%d"),
+            "adults": "2",
+            "currency": "USD",
+            "gl": "us",
+            "hl": "en",
+            "api_key": api_key
+        }
         
-        query = f"{location} (travel OR tourism OR visit) -is:retweet has:media"
-        tweets = client.search_recent_tweets(
-            query=query,
-            max_results=max_results,
-            tweet_fields=['created_at', 'public_metrics', 'author_id'],
-            expansions=['author_id', 'attachments.media_keys'],
-            media_fields=['url', 'preview_image_url'],
-            user_fields=['name', 'username', 'profile_image_url']
-        )
+        search = GoogleSearch(params)
+        results = search.get_dict()
         
-        if not tweets.data:
-            return []
-        
-        users = {user.id: user for user in tweets.includes.get('users', [])}
-        media_dict = {media.media_key: media for media in tweets.includes.get('media', [])} if tweets.includes else {}
-        
-        posts = []
-        for tweet in tweets.data:
-            author = users.get(tweet.author_id)
-            media_keys = tweet.data.get('attachments', {}).get('media_keys', [])
-            media_url = ""
-            thumbnail_url = ""
+        hotels = []
+        for hotel in results.get('properties', [])[:max_results]:
+            # Get image - try multiple fields
+            thumbnail = ""
+            if 'images' in hotel and len(hotel['images']) > 0:
+                thumbnail = hotel['images'][0].get('thumbnail', '')
+            elif 'thumbnail' in hotel:
+                thumbnail = hotel['thumbnail']
             
-            if media_keys and media_dict:
-                media = media_dict.get(media_keys[0])
-                if media:
-                    thumbnail_url = getattr(media, 'preview_image_url', '') or getattr(media, 'url', '')
-                    media_url = getattr(media, 'url', '')
-            
-            posts.append(MediaItem(
-                id=tweet.id,
-                platform="twitter",
-                title=tweet.text[:100],
-                description=tweet.text,
-                thumbnail_url=thumbnail_url or (author.profile_image_url if author else ""),
-                media_url=f"https://twitter.com/i/web/status/{tweet.id}",
-                author=author.name if author else "Unknown",
-                author_avatar=author.profile_image_url if author else None,
-                published_at=tweet.created_at.isoformat() if tweet.created_at else datetime.now(timezone.utc).isoformat(),
-                like_count=tweet.public_metrics.get('like_count', 0) if tweet.public_metrics else 0
+            hotels.append(MediaItem(
+                id=str(hotel.get('property_token', hotel.get('name', ''))),
+                platform="hotels",
+                title=hotel.get('name', 'Hotel'),
+                description=hotel.get('description', f"{hotel.get('type', 'Hotel')} - {hotel.get('rate_per_night', {}).get('extracted_lowest', 'N/A')} per night"),
+                thumbnail_url=thumbnail or "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800",
+                media_url=hotel.get('link', ''),
+                author=f"{hotel.get('overall_rating', 'N/A')} ⭐ • {hotel.get('reviews', 0)} reviews",
+                published_at=datetime.now(timezone.utc).isoformat(),
+                view_count=hotel.get('reviews', 0)
             ))
         
-        return posts
+        return hotels
     except Exception as e:
-        logging.error(f"Twitter service error: {e}")
+        logging.error(f"SerpAPI service error: {e}")
         return []
 
 # Auth endpoints
@@ -277,15 +269,15 @@ async def search_location(
     
     # Get API keys from environment
     youtube_api_key = os.environ.get("YOUTUBE_API_KEY")
-    twitter_bearer_token = os.environ.get("TWITTER_BEARER_TOKEN")
+    serpapi_key = os.environ.get("SERPAPI_KEY")
     
     if "youtube" in query.platforms and youtube_api_key:
         youtube_items = get_youtube_videos(query.location, query.max_results // 2, youtube_api_key)
         all_items.extend(youtube_items)
     
-    if "twitter" in query.platforms and twitter_bearer_token:
-        twitter_items = get_twitter_posts(query.location, query.max_results // 2, twitter_bearer_token)
-        all_items.extend(twitter_items)
+    if "hotels" in query.platforms and serpapi_key:
+        hotel_items = get_hotels_serpapi(query.location, query.max_results // 2, serpapi_key)
+        all_items.extend(hotel_items)
     
     if current_user:
         history = SearchHistory(

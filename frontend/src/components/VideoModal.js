@@ -65,7 +65,7 @@ const VideoModal = ({ video, onClose }) => {
               data-testid="open-original-link"
             >
               <ExternalLink className="w-4 h-4" />
-              <span className="font-body text-sm">Open on {video.platform === "youtube" ? "YouTube" : "Twitter"}</span>
+              <span className="font-body text-sm">Open on {video.platform === "youtube" ? "YouTube" : video.platform === "hotels" ? "Hotel Site" : "Twitter"}</span>
             </a>
           </div>
         </div>
