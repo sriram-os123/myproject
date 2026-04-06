@@ -271,11 +271,13 @@ async def get_me(current_user: User = Depends(get_current_user)):
 @api_router.post("/search", response_model=SearchResult)
 async def search_location(
     query: SearchQuery,
-    youtube_api_key: Optional[str] = None,
-    twitter_bearer_token: Optional[str] = None,
     current_user: Optional[User] = Depends(get_current_user)
 ):
     all_items = []
+    
+    # Get API keys from environment
+    youtube_api_key = os.environ.get("YOUTUBE_API_KEY")
+    twitter_bearer_token = os.environ.get("TWITTER_BEARER_TOKEN")
     
     if "youtube" in query.platforms and youtube_api_key:
         youtube_items = get_youtube_videos(query.location, query.max_results // 2, youtube_api_key)

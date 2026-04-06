@@ -23,9 +23,6 @@ const SearchPage = ({ user, setUser }) => {
   const [selectedPlatform, setSelectedPlatform] = useState("all");
   const [selectedVideo, setSelectedVideo] = useState(null);
   const [showAuth, setShowAuth] = useState(false);
-  const [youtubeKey, setYoutubeKey] = useState("");
-  const [twitterKey, setTwitterKey] = useState("");
-  const [showApiKeys, setShowApiKeys] = useState(false);
 
   useEffect(() => {
     const query = searchParams.get("q");
@@ -52,10 +49,6 @@ const SearchPage = ({ user, setUser }) => {
         },
         {
           headers,
-          params: {
-            youtube_api_key: youtubeKey || undefined,
-            twitter_bearer_token: twitterKey || undefined,
-          },
         }
       );
 
@@ -115,14 +108,6 @@ const SearchPage = ({ user, setUser }) => {
               </div>
             </div>
             <nav className="flex items-center gap-4">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setShowApiKeys(!showApiKeys)}
-                data-testid="api-keys-button"
-              >
-                API Keys
-              </Button>
               {user ? (
                 <>
                   <Button
@@ -179,39 +164,6 @@ const SearchPage = ({ user, setUser }) => {
               </Button>
             </div>
           </form>
-
-          {/* API Keys Section */}
-          {showApiKeys && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              className="mt-4 p-4 bg-surface rounded-lg border border-border"
-              data-testid="api-keys-section"
-            >
-              <p className="text-sm text-text-secondary mb-3">
-                Add your API keys to fetch real content:
-              </p>
-              <div className="grid md:grid-cols-2 gap-3">
-                <Input
-                  type="password"
-                  placeholder="YouTube API Key"
-                  value={youtubeKey}
-                  onChange={(e) => setYoutubeKey(e.target.value)}
-                  className="text-sm"
-                  data-testid="youtube-api-input"
-                />
-                <Input
-                  type="password"
-                  placeholder="Twitter Bearer Token"
-                  value={twitterKey}
-                  onChange={(e) => setTwitterKey(e.target.value)}
-                  className="text-sm"
-                  data-testid="twitter-api-input"
-                />
-              </div>
-            </motion.div>
-          )}
         </div>
       </header>
 
