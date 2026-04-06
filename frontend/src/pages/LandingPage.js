@@ -81,15 +81,31 @@ const LandingPage = ({ user, setUser }) => {
           <div className="absolute inset-0 bg-black/30"></div>
         </div>
 
-        {/* Rotating Globe Animations */}
-        <div className="absolute top-20 right-10 opacity-15 pointer-events-none hidden lg:block">
-          <div className="globe-container">
-            <div className="globe"></div>
+        {/* Rotating Earth Globe Animations */}
+        <div className="absolute top-20 right-10 pointer-events-none hidden lg:block">
+          <div className="earth-globe-container">
+            <div className="earth-globe">
+              <div className="earth-sphere"></div>
+              <div className="earth-overlay"></div>
+              {/* Orbiting stars */}
+              <div className="star-orbit">
+                <div className="star"></div>
+              </div>
+              <div className="star-orbit" style={{ animationDelay: '-3s', animationDuration: '8s' }}>
+                <div className="star"></div>
+              </div>
+              <div className="star-orbit" style={{ animationDelay: '-6s', animationDuration: '10s' }}>
+                <div className="star"></div>
+              </div>
+            </div>
           </div>
         </div>
-        <div className="absolute bottom-32 left-10 opacity-10 pointer-events-none hidden lg:block">
-          <div className="globe-container" style={{ width: '200px', height: '200px' }}>
-            <div className="globe" style={{ width: '200px', height: '200px', animationDuration: '25s' }}></div>
+        <div className="absolute bottom-32 left-10 pointer-events-none hidden lg:block">
+          <div className="earth-globe-container" style={{ width: '220px', height: '220px' }}>
+            <div className="earth-globe" style={{ width: '220px', height: '220px' }}>
+              <div className="earth-sphere" style={{ width: '220px', height: '220px', animationDuration: '30s' }}></div>
+              <div className="earth-overlay" style={{ width: '220px', height: '220px' }}></div>
+            </div>
           </div>
         </div>
 
