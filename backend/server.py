@@ -128,6 +128,28 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
     
     return User(**user)
 
+async def get_current_user_optional(credentials: Optional[HTTPAuthorizationCredentials] = Depends(HTTPBearer(auto_error=False))):
+    """Optional authentication - returns None if not authenticated"""
+    if not credentials:
+        return None
+    try:
+        token = credentials.credentials
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        user_id: str = payload.get("sub")
+        if user_id is None:
+            return None
+        
+        user = await db.users.find_one({"id": user_id}, {"_id": 0, "password": 0})
+        if user is None:
+            return None
+        
+        if isinstance(user.get('created_at'), str):
+            user['created_at'] = datetime.fromisoformat(user['created_at'])
+        
+        return User(**user)
+    except:
+        return None
+
 # Social Media Services
 def get_youtube_videos(location: str, max_results: int = 10, api_key: Optional[str] = None):
     """Search YouTube videos by location"""
@@ -263,7 +285,7 @@ async def get_me(current_user: User = Depends(get_current_user)):
 @api_router.post("/search", response_model=SearchResult)
 async def search_location(
     query: SearchQuery,
-    current_user: Optional[User] = Depends(get_current_user)
+    current_user: Optional[User] = Depends(get_current_user_optional)
 ):
     all_items = []
     
