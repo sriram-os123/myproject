@@ -81,6 +81,18 @@ const LandingPage = ({ user, setUser }) => {
           <div className="absolute inset-0 bg-black/30"></div>
         </div>
 
+        {/* Rotating Globe Animations */}
+        <div className="absolute top-20 right-10 opacity-15 pointer-events-none hidden lg:block">
+          <div className="globe-container">
+            <div className="globe"></div>
+          </div>
+        </div>
+        <div className="absolute bottom-32 left-10 opacity-10 pointer-events-none hidden lg:block">
+          <div className="globe-container" style={{ width: '200px', height: '200px' }}>
+            <div className="globe" style={{ width: '200px', height: '200px', animationDuration: '25s' }}></div>
+          </div>
+        </div>
+
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
