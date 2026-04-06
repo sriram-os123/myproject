@@ -62,13 +62,22 @@ const ProfilePage = ({ user, setUser }) => {
                 <h1 className="text-xl font-headings font-light tracking-tight">Locator</h1>
               </div>
             </div>
-            <Button
-              variant="outline"
-              onClick={handleLogout}
-              data-testid="logout-button"
-            >
-              Logout
-            </Button>
+            <nav className="flex items-center gap-4">
+              <Button
+                variant="ghost"
+                onClick={() => navigate("/planner")}
+                data-testid="planner-button"
+              >
+                Plan Trip
+              </Button>
+              <Button
+                variant="outline"
+                onClick={handleLogout}
+                data-testid="logout-button"
+              >
+                Logout
+              </Button>
+            </nav>
           </div>
         </div>
       </header>

@@ -40,6 +40,13 @@ const LandingPage = ({ user, setUser }) => {
             <h1 className="text-2xl font-headings font-light tracking-tight">Locator</h1>
           </div>
           <nav className="flex items-center gap-4">
+            <Button
+              variant="ghost"
+              onClick={() => navigate("/planner")}
+              data-testid="planner-button"
+            >
+              Plan Trip
+            </Button>
             {user ? (
               <>
                 <Button

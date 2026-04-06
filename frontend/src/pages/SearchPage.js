@@ -108,6 +108,14 @@ const SearchPage = ({ user, setUser }) => {
               </div>
             </div>
             <nav className="flex items-center gap-4">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => navigate("/planner")}
+                data-testid="planner-button"
+              >
+                Plan Trip
+              </Button>
               {user ? (
                 <>
                   <Button
